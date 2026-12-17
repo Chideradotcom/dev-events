@@ -40,17 +40,17 @@ To link each exception to the [release](https://posthog.com/docs/error-tracking/
 
     ```yaml
     name: Deploy
-    
+
     on:
       push:
         branches: [main]
-    
+
     jobs:
       deploy:
         runs-on: ubuntu-latest
         steps:
           - uses: actions/checkout@v6
-    
+
           - name: Resolve PostHog release
             id: posthog-release
             uses: PostHog/resolve-release@v1
@@ -59,7 +59,7 @@ To link each exception to the [release](https://posthog.com/docs/error-tracking/
               project-id: ${{ vars.POSTHOG_PROJECT_ID }}
               # For EU cloud:
               # host: https://eu.posthog.com
-    
+
           - name: Deploy
             env:
               POSTHOG_RELEASE_ID: ${{ steps.posthog-release.outputs.release-id }}
@@ -69,13 +69,13 @@ To link each exception to the [release](https://posthog.com/docs/error-tracking/
 
     The action finds the release for this commit, or creates it, and puts its ID in the `release-id` output. It names the release after the repository and uses the commit SHA as the version. If the same workflow also uploads source maps with that name and version, both steps use the same release.
 
-    | **Input** | **Required** | **Description** |
-    | --- | --- | --- |
-    | `api-key` | Yes | Personal API key with the error tracking write scope. Get it from your [personal API key settings](https://app.posthog.com/settings/user-api-keys#variables) |
-    | `project-id` | Yes | PostHog project ID. Get it from your [project settings](https://app.posthog.com/settings/project#variables) |
-    | `host` | No | PostHog host URL. Defaults to US cloud. For EU cloud, set it to `https://eu.posthog.com` |
-    | `release-name` | No | Release name. Defaults to the repository name |
-    | `release-version` | No | Release version. Defaults to the commit SHA |
+    | **Input**         | **Required** | **Description**                                                                                                                                              |
+    | ----------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+    | `api-key`         | Yes          | Personal API key with the error tracking write scope. Get it from your [personal API key settings](https://app.posthog.com/settings/user-api-keys#variables) |
+    | `project-id`      | Yes          | PostHog project ID. Get it from your [project settings](https://app.posthog.com/settings/project#variables)                                                  |
+    | `host`            | No           | PostHog host URL. Defaults to US cloud. For EU cloud, set it to `https://eu.posthog.com`                                                                     |
+    | `release-name`    | No           | Release name. Defaults to the repository name                                                                                                                |
+    | `release-version` | No           | Release version. Defaults to the commit SHA                                                                                                                  |
 
     To keep deploying when PostHog can't be reached, add `continue-on-error: true` and `timeout-minutes: 5` to the step. If the step fails, `release-id` is empty, and the SDK treats an empty `POSTHOG_RELEASE_ID` as unset.
 
