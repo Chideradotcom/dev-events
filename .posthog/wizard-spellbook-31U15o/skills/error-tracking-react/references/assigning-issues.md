@@ -50,17 +50,17 @@ You can configure automatic assignment to filter on any [event property](https:/
 
 Here are some common properties you can filter on:
 
-| Property | Event property | Description |
-| --- | --- | --- |
-| Exception type | `$exception_types` | The type of exception(s) that occurred |
-| Exception message | `$exception_values` | The message(s) detected on the error |
-| Exception function | `$exception_functions` | The function(s) where the exception occurred |
-| Exception source | `$exception_sources` | The source file(s) where the exception occurred |
-| Exception was handled | `$exception_handled` | Whether the exception was handled by the application |
-| Device type | `$device_type` | The type of device that the error occurred on |
-| Browser | `$browser` | The browser that the error occurred in |
-| Current URL | `$current_url` | The URL that the error occurred on |
-| Feature flag | `$feature_flag` | The feature flag that the error occurred on |
+| Property              | Event property         | Description                                          |
+| --------------------- | ---------------------- | ---------------------------------------------------- |
+| Exception type        | `$exception_types`     | The type of exception(s) that occurred               |
+| Exception message     | `$exception_values`    | The message(s) detected on the error                 |
+| Exception function    | `$exception_functions` | The function(s) where the exception occurred         |
+| Exception source      | `$exception_sources`   | The source file(s) where the exception occurred      |
+| Exception was handled | `$exception_handled`   | Whether the exception was handled by the application |
+| Device type           | `$device_type`         | The type of device that the error occurred on        |
+| Browser               | `$browser`             | The browser that the error occurred in               |
+| Current URL           | `$current_url`         | The URL that the error occurred on                   |
+| Feature flag          | `$feature_flag`        | The feature flag that the error occurred on          |
 
 You can also set custom properties on the error tracking event to filter on. For example, setting a custom `params_received` property to provide more context or debug information.
 

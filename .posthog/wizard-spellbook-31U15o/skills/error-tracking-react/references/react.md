@@ -91,12 +91,12 @@ Or set it up manually by following the rest of this guide.
     import './index.css'
     import App from './App.jsx'
     import { PostHogProvider } from '@posthog/react'
-    
+
     const options = {
       api_host: import.meta.env.VITE_POSTHOG_HOST,
       defaults: '2026-08-30',
     } as const
-    
+
     createRoot(document.getElementById('root')).render(
       <StrictMode>
         <PostHogProvider apiKey={import.meta.env.VITE_POSTHOG_PROJECT_TOKEN} options={options}>
@@ -121,16 +121,16 @@ Or set it up manually by following the rest of this guide.
     MyComponent.tsx
 
     ```jsx
-    import { usePostHog } from '@posthog/react'
-    
+    import { usePostHog } from "@posthog/react";
+
     function MyComponent() {
-        const posthog = usePostHog()
-    
-        function handleClick() {
-            posthog.capture('button_clicked', { button_name: 'signup' })
-        }
-    
-        return <button onClick={handleClick}>Sign up</button>
+      const posthog = usePostHog();
+
+      function handleClick() {
+        posthog.capture("button_clicked", { button_name: "signup" });
+      }
+
+      return <button onClick={handleClick}>Sign up</button>;
     }
     ```
 
@@ -140,7 +140,7 @@ Or set it up manually by following the rest of this guide.
 
     ```jsx
     import posthog from 'posthog-js'
-    
+
     export function trackPurchase(amount: number) {
         posthog.capture('purchase_completed', { amount })
     }
@@ -159,7 +159,7 @@ Or set it up manually by following the rest of this guide.
     JavaScript
 
     ```javascript
-    posthog.capture('my_custom_event', { property: 'value' })
+    posthog.capture("my_custom_event", { property: "value" });
     ```
 
 6.  6
@@ -183,7 +183,7 @@ Or set it up manually by following the rest of this guide.
     JavaScript
 
     ```javascript
-    import { PostHogProvider, PostHogErrorBoundary } from '@posthog/react'
+    import { PostHogProvider, PostHogErrorBoundary } from "@posthog/react";
     const Layout = () => {
       return (
         <PostHogProvider apiKey="<ph_project_token>">
@@ -193,11 +193,15 @@ Or set it up manually by following the rest of this guide.
             <YourApp />
           </PostHogErrorBoundary>
         </PostHogProvider>
-      )
-    }
-    const YourFallbackComponent = ({ error, componentStack, exceptionEvent }) => {
-      return <div>Something went wrong. Please try again later.</div>
-    }
+      );
+    };
+    const YourFallbackComponent = ({
+      error,
+      componentStack,
+      exceptionEvent,
+    }) => {
+      return <div>Something went wrong. Please try again later.</div>;
+    };
     ```
 
 8.  8
@@ -211,14 +215,14 @@ Or set it up manually by following the rest of this guide.
     JavaScript
 
     ```javascript
-    posthog.captureException(error, additionalProperties)
+    posthog.captureException(error, additionalProperties);
     ```
 
 9.  ## Verify error tracking
 
     Recommended
 
-    *Confirm events are being sent to PostHog*
+    _Confirm events are being sent to PostHog_
 
     Before proceeding, let's make sure exception events are being captured and sent to PostHog. You should see events appear in the activity feed.
 
@@ -226,14 +230,14 @@ Or set it up manually by following the rest of this guide.
 
     [Check for exceptions in PostHog](https://app.posthog.com/activity/explore)
 
-10.  9
+10. 9
 
-     ## Upload source maps
+    ## Upload source maps
 
-     Required
+    Required
 
-     Great, you're capturing exceptions! If you serve minified bundles, the next step is to upload source maps to generate accurate stack traces.
+    Great, you're capturing exceptions! If you serve minified bundles, the next step is to upload source maps to generate accurate stack traces.
 
-     Let's continue to the next section.
+    Let's continue to the next section.
 
-     [Upload source maps](https://posthog.com/docs/error-tracking/upload-source-maps/react.md)
+    [Upload source maps](https://posthog.com/docs/error-tracking/upload-source-maps/react.md)

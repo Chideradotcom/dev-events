@@ -20,20 +20,20 @@ This guide covers how to find the most relevant, urgent, and impactful issues in
 
 When you're monitoring issues in your project, there are generally two common workflows:
 
--   You're exploring issues to identify impactful and problematic areas. You should use sorting features.
--   You're looking for issues assigned to you to resolve them. You should filter by the `Assigned to` property.
+- You're exploring issues to identify impactful and problematic areas. You should use sorting features.
+- You're looking for issues assigned to you to resolve them. You should filter by the `Assigned to` property.
 
 ### Sorting issues
 
 Issues can be sorted by the following properties:
 
-| Property | Description |
-| --- | --- |
-| Last seen | The issue that has the most recent exception |
-| First seen | The issue that has the oldest exception |
-| Occurrences | The number of exceptions in the issue |
-| Users | The number of unique users affected by the issue |
-| Sessions | The number of unique sessions affected by the issue |
+| Property    | Description                                         |
+| ----------- | --------------------------------------------------- |
+| Last seen   | The issue that has the most recent exception        |
+| First seen  | The issue that has the oldest exception             |
+| Occurrences | The number of exceptions in the issue               |
+| Users       | The number of unique users affected by the issue    |
+| Sessions    | The number of unique sessions affected by the issue |
 
 Sorting by **last seen** and **occurrences** are great ways to get a general sense of issues in your project. Sorting by **users** and **sessions** is great to find the most impactful issues if you're using other [filters](#finding-specific-issues) to narrow down your results.
 
@@ -45,7 +45,7 @@ You can filter issues by the **Assigned to** property to find issues assigned to
 
 You can use the search bar at the top of the [issue page](https://app.posthog.com/error_tracking) to filter issues based on the properties of the exceptions in that issue.
 
-Search results are matched based on [properties of exception events](https://posthog.com/docs/error-tracking/issues-and-exceptions.md) grouped into the issues. For example, if you search for "TypeError", we show you all issues where *any* exception grouped into the issue has a type of "TypeError".
+Search results are matched based on [properties of exception events](https://posthog.com/docs/error-tracking/issues-and-exceptions.md) grouped into the issues. For example, if you search for "TypeError", we show you all issues where _any_ exception grouped into the issue has a type of "TypeError".
 
 **Unrelated results**
 
@@ -69,12 +69,12 @@ The results of both of these filter types (property filters and freeform search)
 
 #### 2\. Freeform text search
 
-This does text matching for a subset of the error tracking specific properties of the exception event. It splits the text you give it into tokens. The search matches an exception if *each* of the tokens in your search term appear in one of the following:
+This does text matching for a subset of the error tracking specific properties of the exception event. It splits the text you give it into tokens. The search matches an exception if _each_ of the tokens in your search term appear in one of the following:
 
--   The exception type
--   The exception message
--   The function names in the exception stack trace (if known)
--   The file paths in the exception stack trace (if known)
+- The exception type
+- The exception message
+- The function names in the exception stack trace (if known)
+- The file paths in the exception stack trace (if known)
 
 For example, imagine you have an exception that looks like this:
 
@@ -97,13 +97,13 @@ If you search for `TypeError myfile.js abc`, the exception would not match, as t
 
 If you want to search for longer exact strings, e.g. a particular exception message, you can group tokens into a single term using quotes, e.g. `"Cannot read property 'name' of undefined" myfile.js` would match, and `"Cannot read property of myfile.js"` would not.
 
-Note, perhaps unintuitively, `Cannot read property of myfile.js` would match, because the tokens are ungrouped, and all of them appear *somewhere* in the exception search properties.
+Note, perhaps unintuitively, `Cannot read property of myfile.js` would match, because the tokens are ungrouped, and all of them appear _somewhere_ in the exception search properties.
 
 ### Searching chained exceptions
 
 Exception events can have more than one exception in them, due to language features like exception chaining. For freeform search, we put the types, messages, functions and file paths of all exceptions into one list, and match if the token appears in any of them.
 
-For example, if you had a chained exception with the messages `MyCustomError: Failed to load user` and `Cannot read property 'age' of undefined`, searching for `cannot read property` would match the exception, because it matches *one* of the exception messages (`property` appears in the "root" one).
+For example, if you had a chained exception with the messages `MyCustomError: Failed to load user` and `Cannot read property 'age' of undefined`, searching for `cannot read property` would match the exception, because it matches _one_ of the exception messages (`property` appears in the "root" one).
 
 ## Issue details
 
@@ -111,9 +111,9 @@ When you click on an issue, you'll see the details page of the issue.
 
 This page shows you the following:
 
--   The stack trace, properties, and sessions related to the **currently selected exception**.
--   Name, description, status, assignee, and external tracking links for the issue.
--   A filterable list of all exceptions in the issue. **Selecting an exception** will show you the stack trace, properties, and sessions related to that exception at the top of the page.
+- The stack trace, properties, and sessions related to the **currently selected exception**.
+- Name, description, status, assignee, and external tracking links for the issue.
+- A filterable list of all exceptions in the issue. **Selecting an exception** will show you the stack trace, properties, and sessions related to that exception at the top of the page.
 
 ![An issue, with an unfiltered exception list](https://res.cloudinary.com/dmukukwp6/image/upload/pasted_image_2026_06_24_T13_50_11_322_Z_dfe9b9dd79.png)
 
@@ -133,9 +133,9 @@ If you have a set of filters that you use often, you can create alerts for them.
 
 We try to return results to you within a second, but sometimes if you're querying over large amounts of data, it may take longer. The following can improve the search performance:
 
--   **Limit the time range you're searching over:** 7 days is usually enough to get a sense for the trends of an issue over time.
+- **Limit the time range you're searching over:** 7 days is usually enough to get a sense for the trends of an issue over time.
 
--   **Use freeform search rather than property filters:** Our freeform searches are generally faster than property filters, as the total amount of data processed is smaller.
+- **Use freeform search rather than property filters:** Our freeform searches are generally faster than property filters, as the total amount of data processed is smaller.
 
 If you find your queries timing out or taking more than 30 seconds, please [let us know in-app](https://app.posthog.com/#panel=support%3Afeedback%3Aerror_tracking%3Alow%3Atrue)! We're always looking for benchmarks to improve against.
 

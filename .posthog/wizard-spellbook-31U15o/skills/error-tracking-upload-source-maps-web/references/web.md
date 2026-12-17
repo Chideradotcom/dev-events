@@ -70,11 +70,11 @@ Set up source map uploading automatically with our wizard by running this comman
 
     If you are using the CLI in a CI/CD environment such as GitHub Actions, you can set environment variables to authenticate:
 
-    | Environment Variable | Description | Source |
-    | --- | --- | --- |
-    | `POSTHOG_CLI_HOST` | The PostHog host to connect to \[default: https://us.posthog.com\] | [Project settings](https://app.posthog.com/settings/project#variables) |
-    | `POSTHOG_CLI_PROJECT_ID` | PostHog project ID | [Project settings](https://app.posthog.com/settings/project#variables) |
-    | `POSTHOG_CLI_API_KEY` | **Personal API key** with `error tracking write` and `organization read` scopes | [API key settings](https://app.posthog.com/settings/user-api-keys#variables) |
+    | Environment Variable     | Description                                                                     | Source                                                                       |
+    | ------------------------ | ------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+    | `POSTHOG_CLI_HOST`       | The PostHog host to connect to \[default: https://us.posthog.com\]              | [Project settings](https://app.posthog.com/settings/project#variables)       |
+    | `POSTHOG_CLI_PROJECT_ID` | PostHog project ID                                                              | [Project settings](https://app.posthog.com/settings/project#variables)       |
+    | `POSTHOG_CLI_API_KEY`    | **Personal API key** with `error tracking write` and `organization read` scopes | [API key settings](https://app.posthog.com/settings/user-api-keys#variables) |
 
     You can also use the `--host` option instead of the `POSTHOG_CLI_HOST` environment variable to target a different PostHog instance or region. For EU users:
 
@@ -90,11 +90,11 @@ Set up source map uploading automatically with our wizard by running this comman
 
     If you serve minified bundles in production, PostHog requires source maps to generate accurate stack traces. Here are instructions to enable source map generation for popular build tools:
 
-    | Build Tool | Documentation |
-    | --- | --- |
-    | Vite | [Source Map Configuration](https://v3.vitejs.dev/config/build-options.html#build-sourcemap) |
-    | webpack | [Source Map Configuration](https://webpack.js.org/configuration/devtool/) |
-    | Rollup | [Source Map Options](https://rollupjs.org/configuration-options/#output-sourcemap) |
+    | Build Tool | Documentation                                                                               |
+    | ---------- | ------------------------------------------------------------------------------------------- |
+    | Vite       | [Source Map Configuration](https://v3.vitejs.dev/config/build-options.html#build-sourcemap) |
+    | webpack    | [Source Map Configuration](https://webpack.js.org/configuration/devtool/)                   |
+    | Rollup     | [Source Map Options](https://rollupjs.org/configuration-options/#output-sourcemap)          |
 
     For other build tools, consult their documentation to enable source maps.
 
@@ -104,7 +104,7 @@ Set up source map uploading automatically with our wizard by running this comman
 
     Required
 
-    *Your goal in this step: Add metadata to associate maps with your code.*
+    _Your goal in this step: Add metadata to associate maps with your code._
 
     Once you've built your application and have bundled assets, inject the context required by PostHog to associate the maps with the served code.
 
@@ -117,7 +117,7 @@ Set up source map uploading automatically with our wizard by running this comman
 
     Checkpoint
 
-    *Confirm source map comments are present*
+    _Confirm source map comments are present_
 
     Confirm that the served files are injected with the correct source map comment in production in dev tools.
 
@@ -131,7 +131,7 @@ Set up source map uploading automatically with our wizard by running this comman
 
     Required
 
-    *Your goal in this step: Send the processed source maps to PostHog.*
+    _Your goal in this step: Send the processed source maps to PostHog._
 
     You will then need to upload the modified assets to PostHog.
 
@@ -148,11 +148,11 @@ Set up source map uploading automatically with our wizard by running this comman
 
     #### Serve injected assets
 
-    You *must* serve the injected assets in deployed production app. The injected metadata is used during error capture to identify the correct source map to use. We suggest you upload source maps right after your production build in CI.
+    You _must_ serve the injected assets in deployed production app. The injected metadata is used during error capture to identify the correct source map to use. We suggest you upload source maps right after your production build in CI.
 
     If you serve a copy of the bundled assets as they were prior to running `posthog-cli sourcemap inject`, we won't be able to use the uploaded sourcemap to unminify or demangle your stack traces.
 
-8.  ## Verify source maps upload
+7.  ## Verify source maps upload
 
     Checkpoint
 

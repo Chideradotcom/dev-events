@@ -18,7 +18,9 @@ const EventCard = ({ title, image, slug, location, date, time }: Props) => {
     <Link
       href={`/events/${slug}`}
       id="event-card"
-      onClick={() => posthog.capture("event_card_selected", { event_slug: slug })}
+      onClick={() =>
+        posthog.capture("event_card_selected", { event_slug: slug })
+      }
     >
       <Image
         src={image}

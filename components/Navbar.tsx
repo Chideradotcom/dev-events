@@ -10,9 +10,9 @@ const Navbar = () => {
           <p>DevEvent</p>
         </Link>
         <ul>
-          <Link href='/'>Home</Link>
-          <Link href='/'>Events</Link>
-          <Link href='/'>Create Events</Link>
+          <Link href="/">Home</Link>
+          <Link href="/">Events</Link>
+          <Link href="/">Create Events</Link>
         </ul>
       </nav>
     </header>
