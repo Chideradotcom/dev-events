@@ -22,7 +22,7 @@
     "posthog-node": "^5.74.0",
     "react": "19.3.0",
     "react-dom": "19.3.0",
-    "shadcn": "^1.0.0"
+    "shadcn": "^4.23.0"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "^4",

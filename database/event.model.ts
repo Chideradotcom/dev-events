@@ -132,7 +132,12 @@ function generateSlug(title: string): string {
  */
 function normalizeDate(dateInput: string): string {
   const parsed = new Date(dateInput);
-  if (Number.isNaN(parsed.getTime())) {
+  // Check the input's calendar date separately from any time zone offset.
+  const calendarDate = dateInput.match(/^\d{4}-\d{2}-\d{2}(?=$|[Tt\s])/)?.[0];
+  if (
+    Number.isNaN(parsed.getTime()) ||
+    (calendarDate && new Date(calendarDate).toJSON()?.slice(0, 10) !== calendarDate)
+  ) {
     throw new Error(`Invalid date format: "${dateInput}"`);
   }
   return parsed.toISOString().split("T")[0];
