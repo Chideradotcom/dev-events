@@ -13,5 +13,23 @@ export function register() {
   }
 }
 
-export const onRequestError: Instrumentation.onRequestError = (...args) =>
-  posthogRequestErrorHandler?.(...args);
+export const onRequestError: Instrumentation.onRequestError = (...args) => {
+  const error = args[0];
+  const message =
+    error instanceof Error
+      ? error.message
+      : typeof error === "object" &&
+          error !== null &&
+          "message" in error
+        ? String(error.message)
+        : "";
+
+  if (
+    message.includes("unstable value `Date.now()`") &&
+    message.includes("while prerendering")
+  ) {
+    return;
+  }
+
+  return posthogRequestErrorHandler?.(...args);
+};
