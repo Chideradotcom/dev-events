@@ -1,17 +1,31 @@
 "use client";
 
+import { createBooking } from "@/lib/actions/event.actions";
 import React, { useState } from "react";
 
-const BookEvent = () => {
+const BookEvent = ({ eventId }: { eventId: string }) => {
   const [email, setEmail] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState("");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setError("");
+    setSubmitting(true);
 
-    setTimeout(() => {
-      setSubmitted(true);
-    }, 1000);
+    try {
+      const result = await createBooking(eventId, email);
+      if (result.success) {
+        setSubmitted(true);
+      } else {
+        setError(result.error);
+      }
+    } catch {
+      setError("Unable to complete your booking. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -28,11 +42,14 @@ const BookEvent = () => {
               onChange={(e) => setEmail(e.target.value)}
               id="email"
               placeholder="Enter your email address"
+              required
             />
           </div>
 
-          <button type="submit" className="button-submit">
-            Submit
+          {error && <p className="text-sm text-red-500">{error}</p>}
+
+          <button type="submit" className="button-submit" disabled={submitting}>
+            {submitting ? "Submitting..." : "Submit"}
           </button>
         </form>
       )}

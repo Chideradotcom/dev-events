@@ -31,5 +31,5 @@ export const onRequestError: Instrumentation.onRequestError = (...args) => {
     return;
   }
 
-  posthogRequestErrorHandler?.(...args);
+  return posthogRequestErrorHandler?.(...args);
 };

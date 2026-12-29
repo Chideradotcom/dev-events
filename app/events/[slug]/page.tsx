@@ -8,6 +8,50 @@ export const instant = false;
 
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
 
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  typeof value === "object" && value !== null;
+
+const isStringArray = (value: unknown): value is string[] =>
+  Array.isArray(value) &&
+  value.every((item) => typeof item === "string" && item.trim().length > 0);
+
+const isEventPayload = (
+  value: unknown,
+): value is {
+  event: {
+    _id: string;
+    description: string;
+    image: string;
+    overview: string;
+    date: string;
+    time: string;
+    location: string;
+    mode: string;
+    agenda: string[];
+    audience: string;
+    tags: string[];
+    organizer: string;
+  };
+} => {
+  if (!isRecord(value) || !isRecord(value.event)) return false;
+  const event = value.event;
+  return (
+    typeof event._id === "string" &&
+    typeof event.description === "string" &&
+    event.description.trim().length > 0 &&
+    typeof event.image === "string" &&
+    typeof event.overview === "string" &&
+    typeof event.date === "string" &&
+    typeof event.time === "string" &&
+    typeof event.location === "string" &&
+    typeof event.mode === "string" &&
+    isStringArray(event.agenda) &&
+    typeof event.audience === "string" &&
+    isStringArray(event.tags) &&
+    typeof event.organizer === "string"
+  );
+};
+
 const EventDetailItem = ({
   icon,
   alt,
@@ -52,8 +96,19 @@ const EventDetailsPage = async ({
   "use cache";
   const { slug } = await params;
   const request = await fetch(`${BASE_URL}/api/events/${slug}`);
+  if (request.status === 404) return notFound();
+  if (!request.ok) {
+    throw new Error(`Failed to fetch event (${request.status})`);
+  }
+
+  const payload: unknown = await request.json();
+  if (!isEventPayload(payload)) {
+    throw new Error("Invalid event response payload");
+  }
+
   const {
     event: {
+      _id,
       description,
       image,
       overview,
@@ -66,9 +121,7 @@ const EventDetailsPage = async ({
       tags,
       organizer,
     },
-  } = await request.json();
-
-  if (!description) return notFound();
+  } = payload;
 
   const bookings = 10;
 
@@ -134,7 +187,7 @@ const EventDetailsPage = async ({
             ) : (
               <p className="text-sm">Be the first to book your spot!</p>
             )}
-            <BookEvent />
+            <BookEvent eventId={_id} />
           </div>
         </aside>
       </div>
