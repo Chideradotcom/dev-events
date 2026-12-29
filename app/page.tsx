@@ -1,8 +1,19 @@
 import EventCard from "@/components/EventCard";
 import ExploreBtn from "@/components/ExploreBtn";
-import { events } from "@/lib/constants";
+import { getEvents, type EventListItem } from "@/lib/events";
+import Link from "next/link";
 
-const Page = () => {
+const Page = async () => {
+  let events: EventListItem[] = [];
+  let loadError = false;
+
+  try {
+    events = await getEvents();
+  } catch (error) {
+    console.error(error);
+    loadError = true;
+  }
+
   return (
     <section>
       <h1 className="text-center">
@@ -16,13 +27,24 @@ const Page = () => {
       <div className="mt-20 space-y-7">
         <h3>Featured Events</h3>
 
-        <ul className="events">
-          {events.map((event) => (
-            <li key={event.title}>
-              <EventCard {...event} />
-            </li>
-          ))}
-        </ul>
+        {loadError ? (
+          <div role="alert" className="space-y-3">
+            <p>We couldn&apos;t load events. Please try again.</p>
+            <Link href="/" className="underline">
+              Retry
+            </Link>
+          </div>
+        ) : events.length === 0 ? (
+          <p>No events found.</p>
+        ) : (
+          <ul className="events">
+            {events.map((event) => (
+              <li key={event.title} className="list-none">
+                <EventCard {...event} />
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     </section>
   );
