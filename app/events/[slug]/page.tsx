@@ -187,7 +187,7 @@ const EventDetailsPage = async ({
             ) : (
               <p className="text-sm">Be the first to book your spot!</p>
             )}
-            <BookEvent eventId={_id} />
+            <BookEvent eventId={_id}/>
           </div>
         </aside>
       </div>

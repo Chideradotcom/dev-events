@@ -10,6 +10,7 @@ const BookEvent = ({ eventId }: { eventId: string }) => {
   const [error, setError] = useState("");
 
   const handleSubmit = async (e: React.FormEvent) => {
+
     e.preventDefault();
     setError("");
     setSubmitting(true);
